@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %}Classical ML Lab — обзор{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">учебный тренажёр</span>
+    <h1>Классический ML:<br>от метрики до эксплуатации</h1>
+    <p>
+      30 задач по классификации, кластеризации, PCA, валидации, бустингам и жизненному циклу модели.
+      В каждой — теория до условия, подсказки, reference-решение и числовые
+      критерии приёмки. Все примеры прогнаны на учебных датасетах.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/tasks">К задачам →</a>
+      <a class="btn" href="/theory">Теория и модули</a>
+      <a class="btn" href="/datasets">Посмотреть данные</a>
+      <a class="btn" href="/jupyter">Jupyter-ноутбуки</a>
+    </div>
+    <div class="hero-meter">
+      <div class="hero-meter-head">
+        <span>Общий прогресс</span>
+        <b>{{ stats.solved }} / {{ stats.total }}</b>
+      </div>
+      <div class="progress-track"><div class="progress-bar" style="width: {{ stats.percent }}%"></div></div>
+      <small>{{ stats.percent }}% задачника пройдено</small>
+    </div>
+  </div>
+  <div class="hero-stats">
+    {% for module in modules %}
+    <a class="stat module-{{ module.id }}" href="/tasks?module={{ module.id }}">
+      <b>{{ stats.by_module[module.id].solved }}<span>/{{ stats.by_module[module.id].total }}</span></b>
+      <small><span class="stat-kicker">{{ module.kicker }}</span>{{ module.title }}</small>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">пять модулей</span>
+      <h2>Маршрут курса</h2>
+    </div>
+    <span class="hint">по 2 задачи каждого уровня в модуле</span>
+  </div>
+  <div class="module-grid">
+    {% for module in modules %}
+    <article class="module-card module-{{ module.id }}">
+      <div class="module-top">
+        <span class="module-number">M{{ module.number }}</span>
+        <span class="module-kicker">{{ module.kicker }}</span>
+        <span class="badge">{{ module.solved }}/{{ module.total }}</span>
+      </div>
+      <h3><a href="/tasks?module={{ module.id }}">{{ module.title }}</a></h3>
+      <p>{{ module.summary }}</p>
+      <div class="progress-track small"><div class="progress-bar" style="width: {{ module.percent }}%"></div></div>
+      <div class="module-foot">
+        <span>{{ module.total }} задач · {{ module.percent }}%</span>
+        <a class="link" href="/theory/{{ module.id }}">Теория модуля →</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="game-banner">
+  <div>
+    <span class="eyebrow">пошаговая игра</span>
+    <h2>Lifecycle Lab: проведи модель от offline до drift</h2>
+    <p>7 решений по одному сюжету: acceptance gate, offline/online, утечка, canary, A/B, дрейф и retrain. Прогресс сохраняется в браузере.</p>
+  </div>
+  <a class="btn btn-primary" href="/lifecycle">Начать игру →</a>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">быстрый вход</span>
+      <h2>С чего начать</h2>
+    </div>
+  </div>
+  <div class="quick-grid">
+    <a class="quick-card" href="/theory">
+      <span class="quick-kicker">5 модулей · 30 задач</span>
+      <h3>Теория</h3>
+      <p>Зачем нужны метрики, как устроены утечки, чем отличаются бустинги и что реально делает PCA.</p>
+    </a>
+    <a class="quick-card" href="/tasks">
+      <span class="quick-kicker">базовая · средняя · сложная</span>
+      <h3>Задачник</h3>
+      <p>Фильтры по модулю, уровню и статусу; подсказки открываются по одной, решения — после попытки.</p>
+    </a>
+    <a class="quick-card" href="/solutions">
+      <span class="quick-kicker">reference-код</span>
+      <h3>Решебник</h3>
+      <p>30 проверенных скриптов с кодом и пояснением, почему выбранная техника работает.</p>
+    </a>
+    <a class="quick-card" href="/datasets">
+      <span class="quick-kicker">7 датасетов</span>
+      <h3>Данные</h3>
+      <p>Отток, кредитный дефолт, fraud, RFM, студенты и точки доставки: колонки, пропуски, ловушки.</p>
+    </a>
+    <a class="quick-card" href="/jupyter">
+      <span class="quick-kicker">30 ноутбуков</span>
+      <h3>Jupyter</h3>
+      <p>Теория, данные и reference-код в одном ноутбуке; своя попытка и подсказки рядом.</p>
+    </a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">датасеты</span>
+      <h2>На чём учимся</h2>
+    </div>
+    <a class="link" href="/datasets">Все данные →</a>
+  </div>
+  <div class="dataset-strip">
+    {% for dataset in datasets %}
+    <a class="dataset-pill accent-{{ dataset.accent }}" href="/datasets#{{ dataset.id }}">
+      <b>{{ dataset.title }}</b>
+      <span>{{ dataset.rows }} строк · {{ dataset.target }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

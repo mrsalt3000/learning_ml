@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ module.title }} — теория{% endblock %}
+{% block content %}
+<a class="back" href="/theory">← ко всем модулям</a>
+<section class="task-head module-{{ module.id }}">
+  <span class="eyebrow">M{{ module.number }} · {{ module.kicker }}</span>
+  <h1>{{ module.title }}</h1>
+  <div class="progress-box inline">
+    <b>{{ stats.by_module[module.id].solved }} / {{ stats.by_module[module.id].total }}</b>
+    <span>решено</span>
+  </div>
+</section>
+
+<p class="hint glossary-hint">Термины с пунктирным подчёркиванием — краткая справка при наведении или фокусе. <a class="link" href="/glossary">Словарь терминов →</a></p>
+
+<section class="panel theory module-{{ module.id }}">
+  <div class="rich">{{ module.theory | safe }}</div>
+</section>
+
+{% if module.id == 'm5' %}
+<div class="task-actions">
+  <a class="btn btn-primary" href="/lifecycle">Пройти игру Lifecycle →</a>
+</div>
+{% endif %}
+
+<section class="section">
+  <div class="section-head">
+    <h2>Задачи модуля</h2>
+    <a class="link" href="/tasks?module={{ module.id }}">Открыть в заданнике →</a>
+  </div>
+  <div class="theory-task-list">
+    {% for task in tasks %}
+    <a class="theory-task module-{{ task.module }}" href="/tasks/{{ task.id }}">
+      <span class="badge level-{{ task.level }}">{{ task.level_label }}</span>
+      <span class="theory-task-title">{{ task.title }}</span>
+      <span class="theory-task-meta">{{ task.id }}{% if task.solved %} · решено{% endif %}</span>
+      <span class="link">→</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

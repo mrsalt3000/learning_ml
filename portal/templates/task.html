@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}{{ task.title }} — Classical ML Lab{% endblock %}
+{% block content %}
+<a class="back" href="/tasks">← ко всем задачам</a>
+
+<section class="task-head">
+  <div class="task-top">
+    <span class="badge module-{{ task.module }}">{{ MODULE_SHORT[task.module] }} · {{ module.title }}</span>
+    <span class="badge level-{{ task.level }}">{{ task.level_label }}</span>
+    <span class="badge {{ 'solved' if solved else '' }}" id="solved-badge" {{ 'hidden' if not solved }}>решено</span>
+  </div>
+  <h1>{{ task.title }}</h1>
+  <div class="task-tags">
+    {% for tag in task.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
+  </div>
+  <div class="task-head-meta">
+    <span class="table-chips">
+      {% for dataset in task.datasets %}
+      <a href="/datasets#{{ DATASET_ANCHOR[dataset] }}"><code>{{ dataset }}</code></a>
+      {% endfor %}
+    </span>
+    <a class="link" href="/theory/{{ module.id }}">Теория модуля →</a>
+  </div>
+</section>
+
+<p class="hint glossary-hint">Термины с пунктирным подчёркиванием — краткая справка при наведении или фокусе. <a class="link" href="/glossary">Словарь терминов →</a></p>
+
+<section class="panel theory module-{{ task.module }}">
+  <h2>Теория</h2>
+  <div class="rich">{{ task.theory | safe }}</div>
+</section>
+
+<section class="panel">
+  <h2>Условие</h2>
+  <div class="rich">{{ task.condition | safe }}</div>
+</section>
+
+<section class="panel hints">
+  <h2>Подсказки</h2>
+  {% for hint in task.hints %}
+  <details>
+    <summary>Подсказка {{ loop.index }}</summary>
+    <div class="rich">{{ hint | inline_code }}</div>
+  </details>
+  {% endfor %}
+</section>
+
+<section class="panel solution-panel">
+  <h2>Решение</h2>
+  <details>
+    <summary>Показать reference-решение</summary>
+    <div class="rich solution-code">
+      <pre><code class="language-python">{{ task.solution }}</code></pre>
+    </div>
+  </details>
+  <p class="hint">Сначала попробуйте сами: код открывается по клику. Кнопка «Копировать» появляется на блоке.</p>
+</section>
+
+<section class="panel acceptance">
+  <h2>Критерии приёмки</h2>
+  <ul>
+    {% for item in task.acceptance %}
+    <li>{{ item | inline_code }}</li>
+    {% endfor %}
+  </ul>
+  <p class="hint">Reference-решение лежит в <code>{{ task.solution_file }}</code>; проверка — <code>.venv/bin/python verify.py --only {{ task.module }}</code>.</p>
+</section>
+
+<div class="task-actions">
+  <button class="btn {{ 'btn-ghost' if solved else 'btn-primary' }}" id="solve-btn"
+          data-task-id="{{ task.id }}" data-solved="{{ 'true' if solved else 'false' }}">
+    {{ 'Снять отметку' if solved else 'Отметить решённой' }}
+  </button>
+  <a class="btn" href="/jupyter/{{ task.id }}">Ноутбук задачи →</a>
+  <a class="btn" href="/solutions">Весь решебник</a>
+</div>
+
+<nav class="pager" aria-label="Соседние задачи">
+  {% if previous %}
+  <a class="pager-link" href="/tasks/{{ previous.id }}">
+    <span>← предыдущая</span>
+    <b>{{ previous.title }}</b>
+  </a>
+  {% else %}<span></span>{% endif %}
+  {% if following %}
+  <a class="pager-link right" href="/tasks/{{ following.id }}">
+    <span>следующая →</span>
+    <b>{{ following.title }}</b>
+  </a>
+  {% endif %}
+</nav>
+{% endblock %}

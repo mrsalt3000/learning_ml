@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Словарь терминов — Classical ML Lab{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <span class="eyebrow">справочник</span>
+    <h1>Словарь терминов</h1>
+    <p>Короткие расшифровки и объяснения терминов, которые встречаются в теории, условиях и подсказках. В материалах они подчёркнуты пунктиром — наведите курсор или поставьте фокус.</p>
+  </div>
+  <div class="progress-box">
+    <b>{{ glossary|length }}</b>
+    <span>терминов</span>
+    <div class="progress-line"><i style="width: 100%"></i></div>
+  </div>
+</section>
+
+<div class="glossary-list">
+  {% for entry in glossary %}
+  <article class="glossary-card">
+    <div class="glossary-card-head">
+      <h2>{{ entry.term }}</h2>
+      <span class="badge">термин</span>
+    </div>
+    <div class="glossary-full">{{ entry.full }}</div>
+    <p>{{ entry.description }}</p>
+    <small><b>Когда:</b> {{ entry.when }}</small>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

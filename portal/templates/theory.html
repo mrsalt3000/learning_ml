@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Теория — Classical ML Lab{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <span class="eyebrow">теория</span>
+    <h1>Пять модулей</h1>
+    <p>Сначала — короткая рамка модуля: зачем он нужен, что внутри и как проходить. Затем задачи с теорией по каждой технике.</p>
+  </div>
+  <div class="progress-box">
+    <b>{{ stats.solved }} / {{ stats.total }}</b>
+    <span>решено</span>
+    <div class="progress-line"><i style="width: {{ stats.percent }}%"></i></div>
+  </div>
+</section>
+
+<div class="theory-grid">
+  {% for module in modules %}
+  <a class="theory-card module-{{ module.id }}" href="/theory/{{ module.id }}">
+    <div class="theory-card-top">
+      <span class="theory-kicker">M{{ module.number }} · {{ module.kicker }}</span>
+      <span class="theory-read">{{ module.solved }}/{{ module.total }}</span>
+    </div>
+    <h2>{{ module.title }}</h2>
+    <p>{{ module.summary }}</p>
+    <span class="theory-open">Открыть модуль →</span>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}

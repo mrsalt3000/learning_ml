@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Задачник — Classical ML Lab{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <span class="eyebrow">практика</span>
+    <h1>Задачник</h1>
+    <p>30 задач: 5 модулей, по 2 задачи базового, среднего и сложного уровня. Сначала теория, потом условие, подсказки и разбор.</p>
+  </div>
+  <div class="progress-box">
+    <b>{{ stats.solved }} / {{ stats.total }}</b>
+    <span>решено</span>
+    <div class="progress-line"><i style="width: {{ stats.percent }}%"></i></div>
+  </div>
+</section>
+
+<div class="filters-wrap" id="filters-wrap">
+  <div class="filters">
+    <div class="filter-group" data-filter-group="module">
+      <span class="filter-label">Модуль</span>
+      <button class="chip active" data-filter="module" data-value="all">Все <span>({{ stats.total }})</span></button>
+      {% for module in modules %}
+      <button class="chip module-{{ module.id }}" data-filter="module" data-value="{{ module.id }}">
+        {{ MODULE_SHORT[module.id] }} <span>({{ module_counts[module.id] }})</span>
+      </button>
+      {% endfor %}
+    </div>
+    <div class="filter-group" data-filter-group="level">
+      <span class="filter-label">Сложность</span>
+      <button class="chip active" data-filter="level" data-value="all">Любая</button>
+      {% for level, label in LEVELS.items() %}
+      <button class="chip level-{{ level }}" data-filter="level" data-value="{{ level }}">{{ label }} <span>({{ level_counts[level] }})</span></button>
+      {% endfor %}
+    </div>
+    <div class="filter-group" data-filter-group="status">
+      <span class="filter-label">Статус</span>
+      <button class="chip active" data-filter="status" data-value="all">Все</button>
+      <button class="chip" data-filter="status" data-value="unsolved">не решено <span>({{ stats.total - stats.solved }})</span></button>
+      <button class="chip" data-filter="status" data-value="solved">решено <span>({{ stats.solved }})</span></button>
+    </div>
+    <div class="filter-group filter-search">
+      <label class="filter-label" for="task-search">Поиск</label>
+      <input id="task-search" type="search" placeholder="метрика, SHAP, PCA, RFM…" autocomplete="off">
+    </div>
+  </div>
+</div>
+
+<div class="task-grid" id="task-grid">
+  {% for task in tasks %}
+  <article class="task-card module-{{ task.module }}" data-module="{{ task.module }}" data-level="{{ task.level }}" data-solved="{{ '1' if task.solved else '0' }}" data-search="{{ task.search }}">
+    <div class="task-top">
+      <span class="badge module-badge">{{ MODULE_SHORT[task.module] }}</span>
+      <span class="badge level-{{ task.level }}">{{ task.level_label }}</span>
+      {% if task.solved %}<span class="badge solved">решено</span>{% endif %}
+    </div>
+    <h3><a href="/tasks/{{ task.id }}">{{ task.title }}</a></h3>
+    <p>{{ task.summary }}</p>
+    <div class="task-tags">
+      {% for tag in task.tags[:3] %}<span class="tag">{{ tag }}</span>{% endfor %}
+    </div>
+    <div class="task-meta">
+      <span class="table-chips">
+        {% for dataset in task.datasets %}<code>{{ dataset }}</code>{% endfor %}
+      </span>
+      <span class="task-links">
+        <a class="link" href="/jupyter/{{ task.id }}">ноутбук</a>
+        <a class="link" href="/tasks/{{ task.id }}">Открыть →</a>
+      </span>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+<p class="empty" id="task-empty" hidden>Под выбранные фильтры задач нет. Сбросьте фильтры или измените запрос.</p>
+{% endblock %}

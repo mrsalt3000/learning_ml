@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Lifecycle Lab — пошаговая игра{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <span class="eyebrow">Lifecycle Lab</span>
+    <h1>Модель от offline до drift</h1>
+    <p>
+      7 решений по одному сюжету на <code>lifecycle_stream.csv</code>.
+      Ошибаться можно: игра объясняет последствия выбора и возвращает к шагу.
+      На каждом шаге есть ссылка на ноутбук задачи; прогресс сохраняется в браузере.
+    </p>
+  </div>
+  <div class="progress-box">
+    <b id="game-step">1 / 7</b>
+    <span id="game-status">шаг</span>
+    <div class="progress-line"><i id="game-progress" style="width: 14%"></i></div>
+  </div>
+</section>
+
+<div class="game-shell">
+  <div id="game-root" class="game-root">
+    <noscript>Для игры нужен JavaScript. Задачи M5 доступны и без него: <a href="/tasks?module=m5">открыть задачник</a>.</noscript>
+  </div>
+</div>
+
+<div class="game-footer-links">
+  <a class="link" href="/theory/m5">Теория M5</a>
+  <a class="link" href="/tasks?module=m5">Задачи M5</a>
+  <a class="link" href="/jupyter">Ноутбуки</a>
+  <button class="link" id="game-reset" type="button">Начать заново</button>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>window.LIFECYCLE_STAGES = {{ stages | tojson }};</script>
+<script src="/static/lifecycle.js"></script>
+{% endblock %}

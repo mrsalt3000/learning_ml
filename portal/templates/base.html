@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Classical ML Lab{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">ML</span>
+      <span class="brand-text">
+        <strong>Classical ML Lab</strong>
+        <small>метрики · валидация · бустинги · lifecycle</small>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="/" class="{{ 'active' if active == 'index' else '' }}">Обзор</a>
+      <a href="/theory" class="{{ 'active' if active == 'theory' else '' }}">Теория</a>
+      <a href="/tasks" class="{{ 'active' if active == 'tasks' else '' }}">Задачник</a>
+      <a href="/solutions" class="{{ 'active' if active == 'solutions' else '' }}">Решебник</a>
+      <a href="/datasets" class="{{ 'active' if active == 'datasets' else '' }}">Данные</a>
+      <a href="/jupyter" class="{{ 'active' if active == 'jupyter' else '' }}">Ноутбуки</a>
+      <a href="/lifecycle" class="{{ 'active' if active == 'lifecycle' else '' }}">Игра</a>
+    </nav>
+    <a class="top-progress" href="/tasks" title="Общий прогресс">
+      <span class="top-progress-dot"></span>
+      <span>{{ stats.solved }} / {{ stats.total }}</span>
+      <span class="top-progress-bar"><i style="width: {{ stats.percent }}%"></i></span>
+    </a>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <span>Classical ML Lab · 30 задач · 5 модулей · <a href="/glossary">словарь терминов</a></span>
+    <span>локальный учебный портал, данные синтетические</span>
+  </footer>
+
+  <script>window.GLOSSARY = {{ GLOSSARY_PAYLOAD | tojson }};</script>
+  <script src="/static/app.js"></script>
+  <script src="/static/glossary.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Данные — Classical ML Lab{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <span class="eyebrow">данные</span>
+    <h1>Датасеты</h1>
+    <p>Семь синтетических наборов с учебными ловушками. Ниже — первые строки, типы колонок и доля пропусков. Полное описание — в <code>DATA_DICTIONARY.md</code>.</p>
+  </div>
+  <div class="progress-box">
+    <b>{{ datasets|length }}</b>
+    <span>датасетов</span>
+    <div class="progress-line"><i style="width: 100%"></i></div>
+  </div>
+</section>
+
+<div class="dataset-grid">
+  {% for dataset in datasets %}
+  <article class="dataset-card accent-{{ dataset.accent }}" id="{{ dataset.id }}">
+    <div class="dataset-head">
+      <div>
+        <span class="eyebrow">{{ dataset.file }}</span>
+        <h2>{{ dataset.title }}</h2>
+      </div>
+      <div class="dataset-badges">
+        <span class="badge">{{ dataset.rows }} строк</span>
+        <span class="badge">{{ dataset.target }}</span>
+      </div>
+    </div>
+    <p class="dataset-role">{{ dataset.role }}</p>
+
+    <div class="dataset-preview-wrap">
+      <table class="preview-table">
+        <thead>
+          <tr>
+            {% for column in dataset.preview_columns[:8] %}<th>{{ column }}</th>{% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in dataset.preview %}
+          <tr>
+            {% for column in dataset.preview_columns[:8] %}<td>{{ row[column] }}</td>{% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% if dataset.preview_columns|length > 8 %}<p class="hint">Показаны первые 8 из {{ dataset.preview_columns|length }} колонок.</p>{% endif %}
+    </div>
+
+    <details class="dataset-details">
+      <summary>Колонки и пропуски</summary>
+      <div class="columns-grid">
+        {% for column in dataset.columns %}
+        <div class="column-row">
+          <code>{{ column.name }}</code>
+          <span>{{ column.dtype }}</span>
+          <span class="{{ 'warn' if column.missing else '' }}">{{ column.missing }}% NaN</span>
+        </div>
+        {% endfor %}
+      </div>
+    </details>
+
+    <div class="dataset-traps">
+      <b>Ловушки</b>
+      <ul>{% for trap in dataset.traps %}<li>{{ trap }}</li>{% endfor %}</ul>
+    </div>
+
+    <div class="dataset-foot">
+      <span>Задачи:</span>
+      {% for task_id in dataset.task_ids %}
+      <a class="badge" href="/tasks/{{ task_id }}">{{ task_id }}</a>
+      {% endfor %}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

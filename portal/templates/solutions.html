@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Решебник — Classical ML Lab{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <span class="eyebrow">решебник</span>
+    <h1>Reference-решения</h1>
+    <p>30 самостоятельных скриптов. Код — не «идеальный продакшен», а учебный разбор техники с проверками и числами, которые совпадают с условиями.</p>
+  </div>
+  <div class="progress-box">
+    <b>{{ stats.solved }} / {{ stats.total }}</b>
+    <span>решено</span>
+    <div class="progress-line"><i style="width: {{ stats.percent }}%"></i></div>
+  </div>
+</section>
+
+{% for group in groups %}
+<section class="solution-group module-{{ group.id }}">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">M{{ group.number }} · {{ group.kicker }}</span>
+      <h2>{{ group.title }}</h2>
+    </div>
+    <a class="link" href="/theory/{{ group.id }}">Теория →</a>
+  </div>
+  <div class="solution-list">
+    {% for task in group.tasks %}
+    <details class="solution-item">
+      <summary>
+        <span class="badge level-{{ task.level }}">{{ task.level_label }}</span>
+        <span class="solution-title">{{ task.id }} · {{ task.title }}</span>
+        {% if task.solved %}<span class="badge solved">решено</span>{% endif %}
+      </summary>
+      <div class="rich solution-code">
+        <p class="hint">{{ task.solution_file }}</p>
+        <p><a class="btn" href="/jupyter/{{ task.id }}">Открыть ноутбук задачи →</a></p>
+        <pre><code class="language-python">{{ task.solution }}</code></pre>
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% endblock %}

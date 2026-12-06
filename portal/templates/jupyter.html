@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Ноутбуки — Classical ML Lab{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <span class="eyebrow">jupyter</span>
+    <h1>Ноутбуки по задачам</h1>
+    <p>
+      30 ноутбуков: теория, условие, данные, пустая ячейка для своей попытки,
+      подсказки, reference-решение и критерии приёмки. Открываются в JupyterLab
+      на отдельном порту <code>{{ jupyter_port }}</code>.
+      {% if task %}<br><br>Ноутбук задачи <b>{{ task.id }}</b>: <code>notebooks/{{ notebook_name }}</code>.{% endif %}
+    </p>
+  </div>
+  <div class="progress-box">
+    <b>30</b>
+    <span>ноутбука</span>
+    <div class="progress-line"><i style="width: 100%"></i></div>
+  </div>
+</section>
+
+<section class="panel theory module-m1">
+  <h2>{% if task %}Ноутбук {{ task.id }}: JupyterLab не запущен{% else %}JupyterLab сейчас не запущен{% endif %}</h2>
+  <p>
+    Портал работает на <code>8091</code>, а JupyterLab — на <code>{{ jupyter_port }}</code>.
+    Это разные приложения, поэтому сначала нужно поднять Jupyter.
+    {% if task %}Для этой задачи нужен <code>notebooks/{{ notebook_name }}</code>.{% endif %}
+  </p>
+
+  <h3>Способ 1 — с рабочего стола</h3>
+  <p>
+    Дважды кликните <code>Classical ML Lab - Jupyter.bat</code>. Он запустит
+    JupyterLab через WSL и откроет браузер.
+  </p>
+
+  <h3>Способ 2 — из терминала</h3>
+  <pre><code>cd /mnt/c/work/learning_ml
+bash notebooks/run.sh</code></pre>
+
+  <p>После запуска откройте:</p>
+  <pre><code>{{ jupyter_url }}/lab</code></pre>
+
+  <div class="task-actions">
+    <a class="btn btn-primary" href="{{ request.url.path }}">Проверить снова</a>
+    <a class="btn" href="{{ jupyter_url }}/lab{% if notebook_name %}/tree/notebooks/{{ notebook_name }}{% endif %}" target="_blank" rel="noopener">Открыть {% if task %}ноутбук{% else %}JupyterLab{% endif %}</a>
+    <a class="btn" href="/tasks{% if task %}?module={{ task.module }}{% endif %}">Вернуться в задачник</a>
+  </div>
+
+  <p class="hint">
+    В JupyterLab выберите ядро <b>Python (learning_ml)</b> и откройте
+    <code>notebooks/{{ notebook_name or '00_index.ipynb' }}</code>. Остановка — <code>Classical ML Lab - Остановка.bat</code>.
+  </p>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">что внутри</span>
+      <h2>Как устроен ноутбук</h2>
+    </div>
+  </div>
+  <div class="quick-grid">
+    <div class="quick-card">
+      <span class="quick-kicker">01</span>
+      <h3>Теория и условие</h3>
+      <p>Сначала объяснение техники, потом задача — как в портале.</p>
+    </div>
+    <div class="quick-card">
+      <span class="quick-kicker">02</span>
+      <h3>Данные</h3>
+      <p>Ячейка находит корень проекта, добавляет <code>solutions/</code> и загружает датасет.</p>
+    </div>
+    <div class="quick-card">
+      <span class="quick-kicker">03</span>
+      <h3>Твоя попытка</h3>
+      <p>Пустая ячейка для своего решения до просмотра reference-кода.</p>
+    </div>
+    <div class="quick-card">
+      <span class="quick-kicker">04</span>
+      <h3>Подсказки</h3>
+      <p>Раскрывающиеся блоки: можно открыть одну, не видя остальные.</p>
+    </div>
+    <div class="quick-card">
+      <span class="quick-kicker">05</span>
+      <h3>Reference и критерии</h3>
+      <p>Проверенный код, запуск <code>main()</code>, метрики и чек-лист приёмки.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

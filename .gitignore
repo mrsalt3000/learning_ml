@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+catboost_info/
+logs/
+portal/portal.db
+artifacts/ui/chrome-profile/
