@@ -34,10 +34,56 @@ bash notebooks/run.sh                        # JupyterLab на http://127.0.0.1:
 .venv/bin/python verify.py --only m1
 ```
 
+## Docker Compose
+
+Один образ `learning-ml:local` и два сервиса:
+
+| Сервис | Адрес | Что делает |
+|---|---|---|
+| `portal` | `http://127.0.0.1:8091` | FastAPI-портал, прогресс в volume `portal_data` |
+| `jupyter` | `http://127.0.0.1:8890/lab` | JupyterLab, ядро `Python (learning_ml)` |
+
+На этой машине BuildKit не видит сеть, поэтому собирать нужно legacy builder'ом:
+
+```bash
+cd /mnt/c/work/learning_ml
+DOCKER_BUILDKIT=0 docker compose build
+docker compose up -d
+docker compose ps
+```
+
+Проверка:
+
+```bash
+curl http://127.0.0.1:8091/api/health
+docker compose exec jupyter jupyter kernelspec list
+```
+
+Остановка:
+
+```bash
+docker compose down
+```
+
+`docker compose down -v` дополнительно удалит volume с прогрессом портала.
+
+Что монтируется:
+
+- `datasets/` — read-only;
+- `notebooks/` — read-write (Jupyter сохраняет изменения);
+- `solutions/` и `content/` — read-only;
+- `artifacts/` — read-write;
+- `portal_data` — named volume для `portal/portal.db`.
+
+JupyterLab слушает только `127.0.0.1`, token отключён для локального учебного запуска. Docker и desktop-батники — альтернативы: не запускайте оба варианта на одних портах.
+
 ## Что внутри
 
 ```
 learning_ml/
+├── Dockerfile                    # Python 3.12 + ML/Jupyter, один образ
+├── compose.yaml                  # portal 8091 + jupyter 8890
+├── .dockerignore
 ├── datasets/
 │   ├── make_datasets.py          # детерминированная генерация, seed 20261205
 │   ├── churn.csv                 # 12 000 строк, отток 21.8%

@@ -1,0 +1,69 @@
+x-app: &app
+  build:
+    context: .
+  image: learning-ml:local
+  init: true
+  restart: unless-stopped
+  working_dir: /app
+  environment: &env
+    PYTHONUNBUFFERED: "1"
+    MPLBACKEND: "Agg"
+
+services:
+  portal:
+    <<: *app
+    command:
+      - python
+      - -m
+      - uvicorn
+      - portal.app:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8091"
+    environment:
+      <<: *env
+      PORTAL_DB: /data/portal.db
+    ports:
+      - "127.0.0.1:8091:8091"
+    volumes:
+      - ./datasets:/app/datasets:ro
+      - portal_data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8091/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  jupyter:
+    <<: *app
+    command:
+      - python
+      - -m
+      - jupyter
+      - lab
+      - --no-browser
+      - --ip=0.0.0.0
+      - --port=8890
+      - --ServerApp.root_dir=/app
+      - --ServerApp.token=
+      - --ServerApp.password=
+      - --ServerApp.allow_remote_access=True
+    ports:
+      - "127.0.0.1:8890:8890"
+    volumes:
+      - ./notebooks:/app/notebooks
+      - ./datasets:/app/datasets:ro
+      - ./solutions:/app/solutions:ro
+      - ./content:/app/content:ro
+      - ./artifacts:/app/artifacts
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8890/lab"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+
+volumes:
+  portal_data:
