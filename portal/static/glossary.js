@@ -88,7 +88,7 @@ function replaceTextNode(node, seen) {
       last = end;
       continue;
     }
-    const key = entry.term.toLowerCase();
+    const key = term.toLowerCase();
     if (seen.has(key)) {
       fragment.appendChild(document.createTextNode(text.slice(start, end)));
       last = end;
@@ -128,7 +128,10 @@ function acceptNode(node) {
   if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
   const parent = node.parentElement;
   if (!parent) return NodeFilter.FILTER_REJECT;
-  if (parent.closest("code, pre, a, script, style, h1, h2, h3, summary, button, .glossary-term, .badge, .tag")) {
+  if (parent.closest("code, pre, script, style, summary, button, .glossary-term, .badge, .tag")) {
+    return NodeFilter.FILTER_REJECT;
+  }
+  if (parent.closest("a") && !parent.closest(".task-card h3")) {
     return NodeFilter.FILTER_REJECT;
   }
   return NodeFilter.FILTER_ACCEPT;
@@ -137,7 +140,7 @@ function acceptNode(node) {
 function initGlossary() {
   if (!termRegex) return;
   const roots = document.querySelectorAll(
-    ".rich, .task-card p, .theory-card p, .dataset-role, .game-situation"
+    ".rich, .task-card p, .task-card h3, .task-head h1, .theory-card p, .theory-card h2, .dataset-role, .game-situation"
   );
   for (const root of roots) {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
